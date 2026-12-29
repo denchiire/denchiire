@@ -272,7 +272,7 @@
       background-color: rgba(0, 0, 0, 0.08);
     }
 
-    /* 情報・お知らせ表示モーダル */
+    /* 情報表示モーダル */
     .info-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -308,31 +308,6 @@
       line-height: 1.7;
       color: #333333;
       margin-bottom: 20px;
-    }
-    /* お知らせリスト（モーダル内） */
-    .news-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .news-item {
-      padding: 12px;
-      border-radius: 8px;
-      background-color: #f5f5f5;
-      border: 1px solid #e0e0e0;
-    }
-    .news-date {
-      font-size: 0.72rem;
-      color: #666666;
-      margin-bottom: 4px;
-      display: block;
-    }
-    .news-text {
-      font-size: 0.84rem;
-      color: #222222;
-      line-height: 1.5;
     }
     .info-modal-close {
       padding: 8px 18px;
@@ -454,7 +429,7 @@
       color: #ffffff;
     }
 
-    /* 右下の操作インジケーター */
+    /* 右下のトップへ戻るボタン */
     .corner-action-container {
       position: fixed;
       bottom: 30px;
@@ -465,36 +440,6 @@
       justify-content: center;
       align-items: center;
       z-index: 999;
-    }
-    .scroll-mouse {
-      position: absolute;
-      width: 20px;
-      height: 32px;
-      border: 2px solid #121212;
-      border-radius: 10px;
-      display: flex;
-      justify-content: center;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.3s, visibility 0.3s, border-color 0.3s;
-    }
-    .scroll-mouse.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-    .scroll-mouse::before {
-      content: '';
-      width: 4px;
-      height: 8px;
-      background-color: #121212;
-      border-radius: 2px;
-      margin-top: 6px;
-      animation: scrollWheel 1.5s infinite;
-      transition: background-color 0.3s;
-    }
-    @keyframes scrollWheel {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(10px); }
     }
     .back-to-top {
       position: absolute;
@@ -623,7 +568,6 @@
       transition: background-color 0.3s;
     }
 
-
     /* ==========================================
        2. ダークモード用デザイン
        ========================================== */
@@ -694,27 +638,11 @@
       .info-modal-body {
         color: #dddddd;
       }
-      .news-item {
-        background-color: #262626;
-        border-color: #3a3a3a;
-      }
-      .news-date {
-        color: #aaaaaa;
-      }
-      .news-text {
-        color: #f0f0f0;
-      }
       .info-modal-close {
         background-color: #333333;
       }
       .info-modal-close:hover {
         background-color: #4a4a4a;
-      }
-      .scroll-mouse {
-        border-color: #ffffff;
-      }
-      .scroll-mouse::before {
-        background-color: #ffffff;
       }
       .content-title {
         color: #ffffff;
@@ -755,7 +683,6 @@
         background-color: #333333;
       }
     }
-
 
     /* ==========================================
        3. スマートフォン用スタイル調整 (画面幅 768px 以下)
@@ -815,10 +742,6 @@
         width: 44px;
         height: 44px;
       }
-      .scroll-mouse {
-        width: 18px;
-        height: 28px;
-      }
       .back-to-top {
         width: 44px;
         height: 44px;
@@ -858,7 +781,7 @@
         その他のアプリ
       </button>
       <div class="other-apps-box" id="otherAppsBox">
-        <button type="button" class="app-chip-btn" id="menuNewsBtn">お知らせ</button>
+        <a href="https://denchiire.github.io/denchiire/notices.html" class="app-chip-btn">お知らせ</a>
         <a href="https://x.com/denchiire" target="_blank" rel="noopener noreferrer" class="app-chip-btn">X</a>
         <a href="https://denchiire.github.io/denchiire/" target="_blank" rel="noopener noreferrer" class="app-chip-btn">ホームページ</a>
       </div>
@@ -875,7 +798,7 @@
     </div>
   </div>
 
-  <!-- 情報・お知らせ表示用モーダル -->
+  <!-- 情報表示用モーダル -->
   <div class="info-modal-backdrop" id="infoModalBackdrop" aria-hidden="true">
     <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
       <h3 class="info-modal-title" id="infoModalTitle"></h3>
@@ -920,7 +843,7 @@
 
     <div class="apps-grid">
       <!-- 1. お知らせ -->
-      <button type="button" class="app-tile" id="openNewsBtn">
+      <a href="https://denchiire.github.io/denchiire/notices.html" class="app-tile">
         <div class="app-icon-box">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -929,7 +852,7 @@
         </div>
         <span class="app-tile-name">お知らせ</span>
         <span class="app-tile-desc">最新の更新情報など</span>
-      </button>
+      </a>
 
       <!-- 2. X -->
       <a href="https://x.com/denchiire" target="_blank" rel="noopener noreferrer" class="app-tile">
@@ -960,13 +883,11 @@
   </footer>
 
   <div class="corner-action-container">
-    <div class="scroll-mouse" id="scrollMouse" title="スクロールして下へ"></div>
     <button class="back-to-top" id="backToTopBtn" title="ページ最上部へ戻る">↑</button>
   </div>
 
   <script>
     const header = document.getElementById('mainHeader');
-    const scrollMouse = document.getElementById('scrollMouse');
     const backToTopBtn = document.getElementById('backToTopBtn');
     const menuToggle = document.getElementById('menuToggle');
     const sideMenu = document.getElementById('sideMenu');
@@ -974,8 +895,6 @@
     const otherAppsBox = document.getElementById('otherAppsBox');
     const aboutSiteBtn = document.getElementById('aboutSiteBtn');
     const aboutMeBtn = document.getElementById('aboutMeBtn');
-    const openNewsBtn = document.getElementById('openNewsBtn');
-    const menuNewsBtn = document.getElementById('menuNewsBtn');
     const infoModalBackdrop = document.getElementById('infoModalBackdrop');
     const infoModalTitle = document.getElementById('infoModalTitle');
     const infoModalBody = document.getElementById('infoModalBody');
@@ -994,10 +913,8 @@
       }
 
       if (scrollY > 150) {
-        scrollMouse.classList.add('hide');
         backToTopBtn.classList.add('show');
       } else {
-        scrollMouse.classList.remove('hide');
         backToTopBtn.classList.remove('show');
       }
     });
@@ -1032,34 +949,10 @@
       infoModalBackdrop.setAttribute('aria-hidden', 'false');
     }
 
-    function openNewsModal() {
-      const newsHtml = `
-        <ul class="news-list">
-          <li class="news-item">
-            <span class="news-date">2026/12/26</span>
-            <p class="news-text">ホームページの誘導ページを公開しました。</p>
-          </li>
-          <li class="news-item">
-            <span class="news-date">2026/12/01</span>
-            <p class="news-text">Xでも最新情報を発信しています。ぜひご覧ください。</p>
-          </li>
-        </ul>
-      `;
-      openInfoModal('お知らせ', newsHtml);
-    }
-
     function closeInfoModal() {
       infoModalBackdrop.classList.remove('open');
       infoModalBackdrop.setAttribute('aria-hidden', 'true');
     }
-
-    openNewsBtn.addEventListener('click', openNewsModal);
-    menuNewsBtn.addEventListener('click', () => {
-      sideMenu.classList.remove('open');
-      menuToggle.classList.remove('active');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      openNewsModal();
-    });
 
     aboutSiteBtn.addEventListener('click', () => {
       openInfoModal(
@@ -1123,5 +1016,6 @@
       }
     });
   </script>
+
 </body>
 </html>
